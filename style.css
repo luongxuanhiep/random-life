@@ -1196,30 +1196,42 @@ input[type="text"]:focus {
   .status-panel { padding: 10px 12px; }
   .action-panel { padding: 10px 12px; }
 }
-/* Khóa cuộn toàn trang trên điện thoại, chỉ cho phép cuộn bên trong #life-log */
+/* Khóa khung nhìn 100dvh và giữ thanh tiêu đề luôn nổi ở tầng trên để bấm được nút */
 html,
 body {
-  height: 100%;
+  height: 100dvh;
+  max-height: 100dvh;
   margin: 0;
   padding: 0;
-  overflow: hidden;
-  overscroll-behavior: none;
-}
-
-#screen-game:not(.hidden) {
-  position: fixed;
-  top: 0;
-  bottom: 0;
-  left: 0;
-  right: 0;
-  margin: 0 auto;
-  height: 100dvh;
-  max-height: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   overscroll-behavior: none;
-  touch-action: none;
+}
+
+body > div:not([id^="screen-"]):not([id^="modal-"]):not(.modal):not(#toast-container),
+body > main {
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+header {
+  flex-shrink: 0;
+  position: relative;
+  z-index: 20;
+}
+
+#screen-game:not(.hidden) {
+  flex: 1;
+  min-height: 0;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
 }
 
 #life-log {
@@ -1228,15 +1240,13 @@ body {
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
-  touch-action: pan-y;
 }
 
-/* Giữ khả năng cuộn cho màn hình Bắt đầu và Tổng kết cuối đời */
 #screen-start:not(.hidden),
 #screen-end:not(.hidden) {
-  position: fixed;
-  inset: 0;
-  margin: 0 auto;
+  flex: 1;
+  min-height: 0;
+  width: 100%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
