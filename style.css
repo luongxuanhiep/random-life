@@ -1196,7 +1196,7 @@ input[type="text"]:focus {
   .status-panel { padding: 10px 12px; }
   .action-panel { padding: 10px 12px; }
 }
-/* Cố định bố cục chuẩn 100dvh trên điện thoại, ghim thanh tiêu đề sát mép trên */
+/* Cố định bố cục chuẩn 100dvh trên điện thoại, ghim thanh tiêu đề sát mép trên 01 */
 html,
 body {
   height: 100dvh;
