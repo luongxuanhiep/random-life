@@ -1196,7 +1196,7 @@ input[type="text"]:focus {
   .status-panel { padding: 10px 12px; }
   .action-panel { padding: 10px 12px; }
 }
-/* Khóa cuộn toàn trang trên điện thoại, giữ nguyên thanh tiêu đề phía trên */
+/* Cố định bố cục chuẩn 100dvh trên điện thoại, ghim thanh tiêu đề sát mép trên */
 html,
 body {
   height: 100dvh;
@@ -1205,25 +1205,47 @@ body {
   padding: 0;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start !important;
+  align-items: center;
   overflow: hidden;
   overscroll-behavior: none;
 }
 
+.app,
+.container,
+.app-container,
 body > main {
+  width: 100%;
   flex: 1;
   min-height: 0;
   display: flex;
   flex-direction: column;
+  justify-content: flex-start;
   overflow: hidden;
+}
+
+header,
+.header,
+.topbar,
+.app-header {
+  flex-shrink: 0 !important;
+  width: 100%;
+  position: relative;
+  z-index: 30;
 }
 
 #screen-game:not(.hidden) {
   flex: 1;
   min-height: 0;
+  width: 100%;
   display: flex;
   flex-direction: column;
   overflow: hidden;
   overscroll-behavior: none;
+}
+
+#screen-game > *:not(#life-log) {
+  flex-shrink: 0;
 }
 
 #life-log {
@@ -1238,6 +1260,7 @@ body > main {
 #screen-end:not(.hidden) {
   flex: 1;
   min-height: 0;
+  width: 100%;
   overflow-y: auto;
   -webkit-overflow-scrolling: touch;
   overscroll-behavior-y: contain;
