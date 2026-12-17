@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cuộc Đời Ngẫu Nhiên</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="app-wrapper">
+    <!-- THANH CÔNG CỤ TRÊN CÙNG -->
+    <header class="top-bar">
+      <div class="brand">CUỘC ĐỜI NGẪU NHIÊN</div>
+      <div class="top-actions">
+        <button class="icon-btn hidden" id="btn-activities" title="Hoạt động & Mua sắm">
+          🛍️ Hoạt động
+        </button>
+        <!-- TẠM ĐÓNG NÚT CÁCH CHƠI (Bỏ comment để mở lại khi cần)
+        <button class="icon-btn" id="btn-guide" title="Hướng dẫn cách chơi">
+          📖 Cách chơi
+        </button>
+        -->
+        <button class="icon-btn" id="btn-achievements" title="Bộ sưu tập danh hiệu">
+          🏆 <span id="unlocked-count">0</span>
+        </button>
+        <button class="icon-btn" id="btn-theme" title="Đổi giao diện Sáng/Tối">
+          🌓
+        </button>
+      </div>
+    </header>
+
+    <!-- MÀN HÌNH 1: KHỞI TẠO NHÂN VẬT -->
+    <main id="screen-start" class="screen">
+      <div class="hero-box">
+        <div class="hero-avatars" id="hero-avatars"></div>
+        <h1>Mỗi lựa chọn,<br />một số phận.</h1>
+        <p class="subtitle">
+          Bạn không thể chọn xuất thân, chỉ số bẩm sinh hay những biến cố ập tới — nhưng bạn quyết định cách mình đối mặt với chúng.
+        </p>
+
+        <div class="form-group">
+          <label for="input-name">Tên nhân vật của bạn</label>
+          <div class="input-row">
+            <input type="text" id="input-name" placeholder="Nhập tên hoặc bấm ngẫu nhiên..." maxlength="32" />
+            <button type="button" class="btn btn-outline" id="btn-random-name">Ngẫu nhiên</button>
+          </div>
+        </div>
+
+        <button type="button" class="btn btn-primary btn-large" id="btn-start">
+          Bắt đầu cuộc đời
+        </button>
+      </div>
+    </main>
+
+    <!-- MÀN HÌNH 2: TRẢI NGHIỆM CUỘC ĐỜI -->
+    <main id="screen-game" class="screen hidden">
+      <!-- Bảng thông tin & 4 chỉ số -->
+      <section class="status-panel">
+        <div class="profile-row">
+          <div class="avatar" id="ui-avatar"></div>
+          <div class="profile-info">
+            <h2 id="ui-name">Nguyễn Văn A</h2>
+            <p class="meta-line" id="ui-meta">Nam • Gia cảnh: Bình dân</p>
+            <div class="life-tags" id="ui-life-tags"></div>
+          </div>
+          <div class="age-box">
+            <span class="stage-tag" id="ui-stage">Ấu thơ</span>
+            <span class="age-number" id="ui-age">0 tuổi</span>
+          </div>
+        </div>
+
+        <div class="stats-container">
+          <div class="stat-item" id="stat-item-suckhoe">
+            <div class="stat-head"><span>Sức khỏe</span><strong id="val-suckhoe">80</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="bar-suckhoe"></div></div>
+          </div>
+          <div class="stat-item" id="stat-item-tritue">
+            <div class="stat-head"><span>Trí tuệ</span><strong id="val-tritue">50</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="bar-tritue"></div></div>
+          </div>
+          <div class="stat-item" id="stat-item-ngoaihinh">
+            <div class="stat-head"><span>Ngoại hình</span><strong id="val-ngoaihinh">50</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="bar-ngoaihinh"></div></div>
+          </div>
+          <div class="stat-item" id="stat-item-hanhphuc">
+            <div class="stat-head"><span>Hạnh phúc</span><strong id="val-hanhphuc">70</strong></div>
+            <div class="progress-track"><div class="progress-fill" id="bar-hanhphuc"></div></div>
+          </div>
+        </div>
+
+        <!-- Cảnh báo chỉ số thấp / mốc quan trọng (chỉ hiện khi chạm ngưỡng thấp, tối đa 2 lần/giai đoạn) -->
+        <div class="stat-alert-bar hidden" id="stat-alert-bar">
+          <span id="stat-alert-text"></span>
+          <button type="button" class="stat-alert-btn" id="btn-stat-alert-action"></button>
+          <button type="button" class="stat-alert-close" id="btn-stat-alert-close" aria-label="Đóng nhắc nhở">&times;</button>
+        </div>
+
+        <div class="money-bar money-pos" id="money-bar">
+          <strong id="money-main"></strong>
+          <small id="money-detail"></small>
+        </div>
+        <div class="money-bar money-neg hidden" id="debt-bar">
+          <strong id="debt-main"></strong>
+          <small id="debt-detail"></small>
+        </div>
+      </section>
+
+      <!-- Dòng thời gian nhật ký -->
+      <section class="log-feed" id="life-log" aria-live="polite"></section>
+
+      <!-- Khu vực hành động chính -->
+      <section class="action-panel" id="controls-area"></section>
+    </main>
+
+    <!-- MÀN HÌNH 3: TỔNG KẾT CUỘC ĐỜI -->
+    <main id="screen-end" class="screen hidden">
+      <div class="summary-wrapper">
+        <div class="end-avatar" id="end-avatar"></div>
+        <span class="end-badge">HÀNH TRÌNH KHÉP LẠI</span>
+        <h1 id="end-title">Người Bình Thường Giữa Dòng Đời</h1>
+        <p class="end-reason" id="end-reason">Nguyên nhân...</p>
+
+        <div class="summary-card" id="summary-details"></div>
+
+        <div class="end-actions">
+          <button type="button" class="btn btn-outline" id="btn-share">
+            Sao chép tiểu sử để gửi bạn bè
+          </button>
+          <button type="button" class="btn btn-primary" id="btn-restart">
+            Sống một cuộc đời khác
+          </button>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- MODAL CỬA SỔ KỊCH BẢN SỰ KIỆN HẰNG NĂM -->
+  <div id="modal-event" class="modal-backdrop event-backdrop hidden">
+    <div class="modal-card event-modal-card" id="event-modal-card">
+      <div class="event-modal-banner banner-normal" id="event-modal-banner">
+        <span class="event-modal-age" id="event-modal-age">NĂM 0 TUỔI</span>
+        <span class="event-modal-tag" id="event-modal-tag">SỰ KIỆN</span>
+      </div>
+      <div class="event-modal-body">
+        <p class="event-modal-text" id="event-modal-text"></p>
+        <div class="event-modal-media hidden" id="event-modal-media"></div>
+        <div class="event-modal-deltas hidden" id="event-modal-deltas"></div>
+        <div class="event-modal-actions" id="event-modal-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TẠM ĐÓNG MODAL HƯỚNG DẪN CÁCH CHƠI (Bỏ comment để mở lại khi cần)
+  <div id="modal-guide" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>📖 Hướng Dẫn Cuộc Đời Ngẫu Nhiên</h3>
+        <button type="button" class="close-btn" id="btn-close-guide">&times;</button>
+      </div>
+      <div class="menu-body guide-content">
+        <div class="guide-section">
+          <h4>1. Giữ 4 chỉ số không chạm đáy</h4>
+          <p><strong>Sức khỏe, Trí tuệ, Ngoại hình, Hạnh phúc</strong> dao động từ 0–100. Nếu <strong>Sức khỏe về 0</strong>, cuộc đời sẽ kết thúc ngay lập tức. Hãy dùng mục <strong>🛍️ Hoạt động</strong> để rèn luyện và hồi phục.</p>
+        </div>
+        <div class="guide-section">
+          <h4>2. Lộ trình từng giai đoạn tuổi</h4>
+          <p>• <strong>6 – 17 tuổi:</strong> Tập trung tăng <em>Trí tuệ</em> (đạt ≥ 65 để đỗ Đại học top năm 18 tuổi) và <em>Sức khỏe</em>.<br/>
+             • <strong>Từ 16 tuổi:</strong> Mở khóa <strong>💕 Gia đình</strong> để làm quen, hẹn hò, kết hôn và sinh con.<br/>
+             • <strong>Từ 18 tuổi:</strong> Mở khóa <strong>💼 Nghề nghiệp</strong> và <strong>💰 Tài chính</strong>. Nếu học Đại học (18–21t), bạn tốt nghiệp năm 22 tuổi để ứng tuyển các nghề lương cao như Lập trình viên, Bác sĩ, Giáo viên.</p>
+        </div>
+        <div class="guide-section">
+          <h4>3. Giới hạn lượt & Rủi ro lạm dụng</h4>
+          <p>Mỗi năm bạn có <strong>3 lượt Hoạt động/Mua sắm</strong>, <strong>1 lượt Sự nghiệp</strong>, <strong>1 lượt Gia đình</strong> và <strong>1 giao dịch Tài chính</strong>. Nếu tập thể thao, ăn uống hoặc học nhồi nhét quá nhiều lần trong cùng 1 năm, nhân vật có thể gặp sự cố (chuột rút, đau bụng, stress...).</p>
+        </div>
+        <div class="guide-section">
+          <h4>4. Hiệu ứng cánh bướm</h4>
+          <p>Mỗi quyết định đều để lại <strong>Dấu ấn</strong> hoặc <strong>Ký ức</strong> cho người thân, ảnh hưởng trực tiếp tới các biến cố về sau và cảnh cuối đời của bạn.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  -->
+
+  <!-- MODAL BỘ SƯU TẬP DANH HIỆU -->
+  <div id="modal-achievements" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Danh Hiệu Đã Mở Khóa</h3>
+        <button type="button" class="close-btn" id="btn-close-modal">&times;</button>
+      </div>
+      <p class="modal-desc">Các danh hiệu được lưu tự động trên trình duyệt này qua những lần chơi.</p>
+      <div id="achievements-list" class="achievements-list"></div>
+    </div>
+  </div>
+
+  <!-- MODAL HOẠT ĐỘNG / TÀI CHÍNH / SỰ NGHIỆP / GIA ĐÌNH -->
+  <div id="modal-menu" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 id="menu-title"></h3>
+        <button type="button" class="close-btn" id="btn-close-menu" aria-label="Đóng">&times;</button>
+      </div>
+      <div id="menu-body" class="menu-body"></div>
+    </div>
+  </div>
+
+  <!-- MODAL CẢNH CUỐI ĐỜI BÊN GIƯỜNG BỆNH -->
+  <div id="modal-deathbed" class="modal-backdrop hidden">
+    <div class="modal-card deathbed-card">
+      <div class="deathbed-badge">🕯️ KHOẢNH KHẮC CUỐI CÙNG</div>
+      <h3 id="deathbed-title">Bên Giường Bệnh</h3>
+      <div class="deathbed-avatars" id="deathbed-avatars"></div>
+      <div class="deathbed-story" id="deathbed-story"></div>
+      <button type="button" class="btn btn-primary btn-large" id="btn-to-summary">
+        Khép lại cuộc đời & Xem tổng kết
+      </button>
+    </div>
+  </div>
+
+  <!-- THÔNG BÁO NỔI (TOAST) -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- Nạp kịch bản trước, bộ máy xử lý sau -->
+  <script src="kich_ban.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
