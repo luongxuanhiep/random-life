@@ -1196,3 +1196,48 @@ input[type="text"]:focus {
   .status-panel { padding: 10px 12px; }
   .action-panel { padding: 10px 12px; }
 }
+/* Khóa cuộn toàn trang trên điện thoại, chỉ cho phép cuộn bên trong #life-log */
+html,
+body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  overscroll-behavior: none;
+}
+
+#screen-game:not(.hidden) {
+  position: fixed;
+  top: 0;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  height: 100dvh;
+  max-height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: none;
+}
+
+#life-log {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+  touch-action: pan-y;
+}
+
+/* Giữ khả năng cuộn cho màn hình Bắt đầu và Tổng kết cuối đời */
+#screen-start:not(.hidden),
+#screen-end:not(.hidden) {
+  position: fixed;
+  inset: 0;
+  margin: 0 auto;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-y: contain;
+}
